@@ -9,6 +9,9 @@
 // - in settings.gradle, add
 //     include ':loglib'
 // - gradle sync
+//
+// updating
+//   git submodule update --recursive --remote
 plugins {
     id 'com.android.library'
 }
