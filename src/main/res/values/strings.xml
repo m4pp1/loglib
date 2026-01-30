@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- log view -->
+    <string name="search_next">Next</string>
+    <string name="search_prev">Prev</string>
+</resources>
