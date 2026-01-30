@@ -1,4 +1,14 @@
-// note: this won't build in isolation, only when this library is added to another project
+// note:
+// - this won't build in isolation, only when this library is added to another project
+//
+// usage
+// - git submodule add https://github.com/m4pp1/loglib
+// - file|project structure -> modules -> + -> import -> loglib
+// - in your build.gradle dependencies
+//     implementation project(path: ':loglib')
+// - in settings.gradle, add
+//     include ':loglib'
+// - gradle sync
 plugins {
     id 'com.android.library'
 }
