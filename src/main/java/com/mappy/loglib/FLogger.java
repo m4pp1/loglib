@@ -113,6 +113,8 @@ public class FLogger
                 e.printStackTrace();
             }
         }
+        else
+            Log.e(tag, "Log() called before Init()");
 
         for(LogHandler handler : mHandlers)
             handler.Receive(line);
