@@ -6,13 +6,16 @@
 
     <TextView
         android:id="@+id/log_time"
-        android:layout_width="128dp"
+        android:layout_width="120dp"
         android:layout_height="wrap_content"
         android:paddingRight="8dp"
-        android:text="MAR 80 HH:MM" />
+        android:text="MAR 80 HH:MM"
+        android:textSize="@dimen/logview_text" />
 
     <TextView
         android:id="@+id/log_text"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
+        android:layout_height="wrap_content"
+        android:text="Yada yada yada"
+        android:textSize="@dimen/logview_text" />
 </LinearLayout>
