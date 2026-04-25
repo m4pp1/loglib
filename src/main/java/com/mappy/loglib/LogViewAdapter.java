@@ -5,6 +5,7 @@ import android.graphics.Color;
 import android.text.Spannable;
 import android.text.SpannableString;
 import android.text.style.BackgroundColorSpan;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -17,30 +18,44 @@ import androidx.annotation.LayoutRes;
 
 import com.mappy.loglib.R;
 
+import java.text.ParseException;
+import java.text.ParsePosition;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Calendar;
+import java.util.Date;
 
 public class LogViewAdapter extends ArrayAdapter<String>
 {
+    SimpleDateFormat mDefaultDateFormat = new SimpleDateFormat("EEE MMM dd HH:mm:ss zzz yyyy"); // https://stackoverflow.com/a/56253753
+    SimpleDateFormat mShortDateFormat = new SimpleDateFormat("MMM dd HH:mm:ss");
     Context mContext;
     ArrayList<String> mStrings;
     LayoutInflater mInflater;
-    int mDateSpaces;
     String mLowerSearchString = "";
 
     private class Line
     {
         public Line(String line)
         {
-            String[] allWords = line.split(" ");
-            String[] shortTimeWords = Arrays.copyOfRange(allWords, 1, mDateSpaces - 2);
-            String[] timeWords = Arrays.copyOfRange(allWords, 0, mDateSpaces);
-            String[] textWords = Arrays.copyOfRange(allWords, mDateSpaces, allWords.length);
+            ParsePosition pos = new ParsePosition(0);
+            Date date = mDefaultDateFormat.parse(line, pos);
 
-            mShortTime = String.join(" ", shortTimeWords);
-            mTime = String.join(" ", timeWords);
-            mText = String.join(" ", textWords);
+            int index = pos.getIndex();
+            if (index == 0)
+            {
+                //Log.d("LogViewAdapater", "Error parsing: " + line); << reliably happens on continuation lines
+                mTime = "?";
+                mShortTime = "?";
+                mText = line;
+            }
+            else
+            {
+                mTime = line.substring(0, index);
+                mShortTime = mShortDateFormat.format(date);
+                mText = line.substring(index + 1);
+            }
         }
 
         public String mTime;
@@ -61,7 +76,6 @@ public class LogViewAdapter extends ArrayAdapter<String>
         mInflater = LayoutInflater.from(applicationContext);
 
         String nowText = Calendar.getInstance().getTime().toString();
-        mDateSpaces = nowText.split(" ").length;
     }
 
     @Override
