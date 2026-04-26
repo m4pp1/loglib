@@ -85,7 +85,15 @@ public class LogViewAdapter extends ArrayAdapter<String>
     @Override
     public View getView(int position, View view, @NonNull ViewGroup parent)
     {
-        view = mInflater.inflate(R.layout.log_entry, null);
+        boolean needsSetWidth = false;
+        if (view == null)
+        {
+            // token amount of recycling:
+            // note if you're tempted (again) to rework this into RecyclerView
+            // remember that doesn't have selection (scroll position)
+            view = mInflater.inflate(R.layout.log_entry, parent, false);
+            needsSetWidth = true;
+        }
 
         String fullText = getItem(position);
         Line line = new Line(fullText);
@@ -95,12 +103,15 @@ public class LogViewAdapter extends ArrayAdapter<String>
         timeTextView.setText(line.mShortTime);
 
         // fake columns: set log_time to a constant width, regardless of scaling settings
-        String wideText = getContext().getResources().getString(R.string.wide_time);
-        android.graphics.Paint paint = timeTextView.getPaint();
-        int widthPixels = Math.round(paint.measureText(wideText));
-        ViewGroup.LayoutParams layoutParams = timeTextView.getLayoutParams();
-        layoutParams.width = widthPixels;
-        timeTextView.setLayoutParams(layoutParams);
+        if (needsSetWidth)
+        {
+            String wideText = getContext().getResources().getString(R.string.wide_time);
+            android.graphics.Paint paint = timeTextView.getPaint();
+            int widthPixels = Math.round(paint.measureText(wideText));
+            ViewGroup.LayoutParams layoutParams = timeTextView.getLayoutParams();
+            layoutParams.width = widthPixels;
+            timeTextView.setLayoutParams(layoutParams);
+        }
 
         // highlight search result text
         String text = line.mText;
