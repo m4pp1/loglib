@@ -5,7 +5,6 @@ import android.graphics.Color;
 import android.text.Spannable;
 import android.text.SpannableString;
 import android.text.style.BackgroundColorSpan;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -17,13 +16,9 @@ import androidx.annotation.IdRes;
 import androidx.annotation.LayoutRes;
 import androidx.annotation.NonNull;
 
-import com.mappy.loglib.R;
-
-import java.text.ParseException;
 import java.text.ParsePosition;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Date;
 
@@ -38,9 +33,10 @@ public class LogViewAdapter extends ArrayAdapter<String>
     final LayoutInflater mInflater;
     String mLowerSearchString = "";
 
-    private class Line
+    // helper class to break up a log line
+    private class LineSplitter
     {
-        public Line(String line)
+        public LineSplitter(String line)
         {
             ParsePosition pos = new ParsePosition(0);
             Date date = mDefaultDateFormat.parse(line, pos);
@@ -96,7 +92,7 @@ public class LogViewAdapter extends ArrayAdapter<String>
         }
 
         String fullText = getItem(position);
-        Line line = new Line(fullText);
+        LineSplitter line = new LineSplitter(fullText);
 
         TextView timeTextView = view.findViewById(R.id.log_time);
         TextView textTextView = view.findViewById(R.id.log_text);
@@ -146,7 +142,7 @@ public class LogViewAdapter extends ArrayAdapter<String>
     public void onItemClick(View view, int position, long id)
     {
         String text = getItem(position);
-        Line line = new Line(text);
+        LineSplitter line = new LineSplitter(text);
 
         Toast.makeText(mContext, line.mTime, Toast.LENGTH_SHORT).show();
     }
