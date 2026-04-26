@@ -15,6 +15,7 @@ import android.widget.Toast;
 
 import androidx.annotation.IdRes;
 import androidx.annotation.LayoutRes;
+import androidx.annotation.NonNull;
 
 import com.mappy.loglib.R;
 
@@ -28,11 +29,13 @@ import java.util.Date;
 
 public class LogViewAdapter extends ArrayAdapter<String>
 {
-    SimpleDateFormat mDefaultDateFormat = new SimpleDateFormat("EEE MMM dd HH:mm:ss zzz yyyy"); // https://stackoverflow.com/a/56253753
-    SimpleDateFormat mShortDateFormat = new SimpleDateFormat("MMM dd HH:mm:ss");
-    Context mContext;
-    ArrayList<String> mStrings;
-    LayoutInflater mInflater;
+    public int mSearchLine = 0;
+
+    final SimpleDateFormat mDefaultDateFormat = new SimpleDateFormat("EEE MMM dd HH:mm:ss zzz yyyy"); // https://stackoverflow.com/a/56253753
+    final SimpleDateFormat mShortDateFormat = new SimpleDateFormat("MMM dd HH:mm:ss");
+    final Context mContext;
+    final ArrayList<String> mStrings;
+    final LayoutInflater mInflater;
     String mLowerSearchString = "";
 
     private class Line
@@ -78,8 +81,9 @@ public class LogViewAdapter extends ArrayAdapter<String>
         String nowText = Calendar.getInstance().getTime().toString();
     }
 
+    @NonNull
     @Override
-    public View getView(int position, View view, ViewGroup parent)
+    public View getView(int position, View view, @NonNull ViewGroup parent)
     {
         view = mInflater.inflate(R.layout.log_entry, null);
 
@@ -152,6 +156,4 @@ public class LogViewAdapter extends ArrayAdapter<String>
         String lowerText = text.toLowerCase();
         return lowerText.contains(mLowerSearchString);
     }
-
-    public int mSearchLine = 0;
 }
