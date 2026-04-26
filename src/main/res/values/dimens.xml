@@ -1,6 +1,3 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- avoid sp: we need this tight, regardless of text scaling settings.
-         admittedly mainly because i can't get decent column layout ;P -->
-    <dimen name="logview_text">14dp</dimen>
 </resources>

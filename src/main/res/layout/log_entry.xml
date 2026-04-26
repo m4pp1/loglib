@@ -9,13 +9,11 @@
         android:layout_width="120dp"
         android:layout_height="wrap_content"
         android:paddingRight="8dp"
-        android:text="MAR 80 HH:MM"
-        android:textSize="@dimen/logview_text" />
+        android:text="@string/wide_time" />
 
     <TextView
         android:id="@+id/log_text"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Yada yada yada"
-        android:textSize="@dimen/logview_text" />
+        android:text="Yada yada yada" />
 </LinearLayout>

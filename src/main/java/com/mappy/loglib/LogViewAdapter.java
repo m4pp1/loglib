@@ -90,6 +90,15 @@ public class LogViewAdapter extends ArrayAdapter<String>
         TextView textTextView = view.findViewById(R.id.log_text);
         timeTextView.setText(line.mShortTime);
 
+        // fake columns: set log_time to a constant width, regardless of scaling settings
+        String wideText = getContext().getResources().getString(R.string.wide_time);
+        android.graphics.Paint paint = timeTextView.getPaint();
+        int widthPixels = Math.round(paint.measureText(wideText));
+        ViewGroup.LayoutParams layoutParams = timeTextView.getLayoutParams();
+        layoutParams.width = widthPixels;
+        timeTextView.setLayoutParams(layoutParams);
+
+        // highlight search result text
         String text = line.mText;
         String lowerText = null;
         boolean needsSpans = (mLowerSearchString.length() > 0);
